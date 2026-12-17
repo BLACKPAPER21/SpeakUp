@@ -1,3 +1,5 @@
+@font-face{font-family:Caprasimo;src:url('/caprasimo/Caprasimo-Regular.ttf');font-display:swap}
+@font-face{font-family:Figtree;src:url('/figtree/Figtree.ttf');font-weight:300 900;font-display:swap}
 :root{--paper:#f8f1e5;--sheet:#fffbf4;--ink:#29231f;--line:#e8dac8;--cta:#af5021;--on-cta:white;--select:#efe4d4;--active:#f7dfc9;--accent-ink:#ad4616}
 :root[data-theme=dark]{--paper:#1b1714;--sheet:#302820;--ink:#faf0e0;--line:#483b32;--cta:#ee9b62;--on-cta:#2b1c13;--select:#382f27;--active:#53301c;--accent-ink:#ffac72}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#1b1714;--sheet:#302820;--ink:#faf0e0;--line:#483b32;--cta:#ee9b62;--on-cta:#2b1c13;--select:#382f27;--active:#53301c;--accent-ink:#ffac72}}
@@ -44,3 +46,16 @@ select{min-height:46px}
 .immersive .dial{align-self:center;margin:auto}
 .immersive h1{font-size:22px!important;background:#232538;color:#fff3dc;padding:17px;border-radius:18px}
 @media(max-width:360px){.hero .btn{font-size:12px;padding-inline:9px}.panel.hero{padding-inline:14px}.main{padding-inline:12px}.lang-switch button{font-size:12px}}
+
+.app.immersive .row.airy:has(.dial){flex-direction:column-reverse;align-items:stretch}
+.app.immersive .row.airy .grow .tiny{display:none}
+.dial>span{width:calc(var(--size) - 12px);height:calc(var(--size) - 12px);background:var(--sheet);font:700 32px monospace;flex-direction:column;gap:6px}
+.dial>span:after{content:"Sisa waktu riset";font:600 12px Figtree,sans-serif;color:var(--color-accent-2-700)}
+.speak-cols .dial>span:after{content:"Sisa waktu bicara";color:var(--accent-ink)}
+.speak-cols .stack.tight>.muted{order:-1;background:#232538;color:#fff3dc;font:21px/1.22 Caprasimo,serif;padding:16px;border-radius:16px}
+.immersive .field:has(#notes),.immersive details{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:15px}
+.immersive .btn.primary{position:sticky;bottom:8px}
+.main .stack.tight:has(+.result-cols){padding:16px;background:#232538;border-radius:18px;color:#fff3dc}
+.main .stack.tight:has(+.result-cols) h1{font-size:23px}
+.main .stack.tight:has(+.result-cols) .tiny{color:#f0dabe}
+@media(max-width:779px){.shell{flex:1}.main{flex:1 0 auto}.bar{flex-shrink:0}}

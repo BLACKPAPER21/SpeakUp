@@ -21,7 +21,7 @@ tasks.register('bundleWeb', Sync) {
     }
     from('..') {
         include 'index.html'
-        filter { line -> line.contains('registerSW.js') ? '<link rel="stylesheet" href="/mobile.css">' : line }
+        filter { line -> line.contains('https://fonts.') ? '' : line.contains('registerSW.js') ? '<link rel="stylesheet" href="/mobile.css">' : line }
     }
     from('mobile')
     into layout.buildDirectory.dir('web')
