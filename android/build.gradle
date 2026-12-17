@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' version '8.9.2' }
+
+android {
+    namespace 'id.blackpaper21.speakup'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'id.blackpaper21.speakup'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('web')
+}
+
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+
+tasks.register('bundleWeb', Sync) {
+    from('..') {
+        include 'assets/*', 'favicon.svg', 'icon-*.png', 'manifest.webmanifest'
+    }
+    from('..') {
+        include 'index.html'
+        filter { line -> line.contains('registerSW.js') ? '<link rel="stylesheet" href="/mobile.css">' : line }
+    }
+    from('mobile')
+    into layout.buildDirectory.dir('web')
+}
+tasks.named('preBuild').configure { dependsOn 'bundleWeb' }
